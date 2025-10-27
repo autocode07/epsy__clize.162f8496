@@ -61,7 +61,7 @@ def name_py2cli(name, kw=False, fixcase=True):
     name = ''.join(to_kebap_case(name) if fixcase else name).rstrip('-')
     if kw:
         if len(name) > 1:
-            return '--' + name
+            return name + '--'
         else:
             return '-' + name
     else:
