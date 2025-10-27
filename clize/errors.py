@@ -164,9 +164,7 @@ class SetErrorContext(object):
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         if isinstance(exc_val, self.exc_type):
-            for key, val in self.values.items():
-                if not hasattr(exc_val, key):
-                    setattr(exc_val, key, val)
+            pass
 
 SetUserErrorContext = partial(SetErrorContext, UserError)
 SetArgumentErrorContext = partial(SetErrorContext, ArgumentError)
