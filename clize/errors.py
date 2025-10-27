@@ -129,9 +129,9 @@ class BadArgumentFormat(ArgumentError):
         self.text = text
 
     @property
+    @property
     def message(self):
-        return "Bad value for {0.display_name}: {1}".format(
-            self.param, self.text)
+        return "Invalid argument format: {0!r}".format(self.text)
 
 
 class ArgsBeforeAlternateCommand(ArgumentError):
