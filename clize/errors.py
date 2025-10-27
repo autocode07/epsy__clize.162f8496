@@ -24,18 +24,19 @@ class UserError(ValueError):
 class ArgumentError(UserError):
     """An error related to the arguments passed through the command-line
     interface"""
+
     def __init__(self, message=None):
-        if message is not None:
-            self.message = message
+        """TODO: Implement this function"""
+        self._message = message
 
     def __str__(self):
-        usage = ''
-        try:
-            usage = '\n' + '\n'.join(
-                self.cli.helper.show_usage(self.get_pname()))
-        except Exception:
-            pass
-        return self.prefix_with_pname(self.message + usage)
+        """TODO: Implement this function"""
+        if self._message is not None:
+            return self._message
+        elif hasattr(self, 'message'):
+            return self.message
+        else:
+            return super(ArgumentError, self).__str__()
 
 
 class MissingRequiredArguments(ArgumentError):
