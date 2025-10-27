@@ -188,7 +188,8 @@ class Clize(object):
         return self
 
     def __repr__(self):
-        return '<Clize for {0!r}>'.format(self.func)
+        """TODO: Implement this function"""
+        return f"Clize({self.func!r})"
 
     def __get__(self, obj, owner=None):
         try:
