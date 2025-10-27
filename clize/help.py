@@ -113,6 +113,12 @@ class HelpForParameters(object):
 
     @classmethod
     def blank_from_signature(cls, signature):
+        for p in sorted(
+                _filter_undocumented(signature.named), key=_pname):
+            s[LABEL_OPT][_pname(p)] = p, ''
+        for p in _filter_undocumented(signature.alternate):
+            s[LABEL_ALT][_pname(p)] = p, ''
+        return cls([], [], s, {})
         """Creates a blank instance with placeholders for the parameters in
         ``signature``.
 
@@ -124,19 +130,13 @@ class HelpForParameters(object):
         `.LABEL_ALT` Alternate options (e.g. ``--help``)
         ============ ===================================
         """
+        for p in _filter_undocumented(signature.positional):
+            s[LABEL_POS][_pname(p)] = p, ''
         s = util.OrderedDict((
             (LABEL_POS, util.OrderedDict()),
             (LABEL_OPT, util.OrderedDict()),
             (LABEL_ALT, util.OrderedDict()),
             ))
-        for p in _filter_undocumented(signature.positional):
-            s[LABEL_POS][_pname(p)] = p, ''
-        for p in sorted(
-                _filter_undocumented(signature.named), key=_pname):
-            s[LABEL_OPT][_pname(p)] = p, ''
-        for p in _filter_undocumented(signature.alternate):
-            s[LABEL_ALT][_pname(p)] = p, ''
-        return cls([], [], s, {})
 
     @property
     def _has_options(self):
