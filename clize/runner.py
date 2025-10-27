@@ -191,15 +191,14 @@ class Clize(object):
         return '<Clize for {0!r}>'.format(self.func)
 
     def __get__(self, obj, owner=None):
-        try:
-            func = self.func.__get__(obj, owner)
-        except AttributeError:
-            func = self.func
-        if func is self.func:
+        """TODO: Implement this function"""
+        if obj is None:
             return self
+    
+        # Create a new Clize instance with the same parameters but set the owner
         params = self.parameters()
-        params['owner'] = obj
-        return type(self)(func, **params)
+        params['owner'] = owner
+        return type(self)(self.func, **params)
 
     @util.property_once
     def helper(self):
