@@ -236,8 +236,6 @@ class Clize(object):
         except AttributeError:
             yield
         else:
-            with warnings.catch_warnings(record=True) as caught_warnings:
-                yield
             for warning in caught_warnings:
                 registry = module_globals.setdefault("__warningregistry__", {})
                 warnings.warn_explicit(warning.message, warning.category, filename, lineno, module, registry, module_globals)
